@@ -27,3 +27,9 @@ export type Company = {
   catchPhrase: string;
   bs: string;
 };
+
+export type FilterForm = {
+  search?: string;
+  city?: string;
+  company?: string;
+};

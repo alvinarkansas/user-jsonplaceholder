@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { Skeleton } from "antd";
+import { Divider, Form, Input, Select, Skeleton } from "antd";
+import { useEffect, useState } from "react";
 import { UserCard } from "~/components/UserCard";
-import type { User } from "~/types";
+import type { FilterForm, User } from "~/types";
+import { filterUsers } from "~/utils";
 
 export function meta() {
   return [
@@ -11,7 +13,8 @@ export function meta() {
 }
 
 export default function Home() {
-  const { data, isLoading, error } = useQuery<User[]>({
+  const [users, setUsers] = useState<User[] | undefined>(undefined);
+  const { data, isLoading } = useQuery<User[]>({
     queryKey: ["users"],
     queryFn: async () => {
       const response = await fetch("https://jsonplaceholder.typicode.com/users");
@@ -20,9 +23,52 @@ export default function Home() {
     },
   })
 
+  const cityOptions = (data ?? []).map(user => {
+    return { value: user.address.city, label: user.address.city }
+  })
+  const companyOptions = (data ?? []).map(user => {
+    return { value: user.company.name, label: user.company.name }
+  })
+
+  const [form] = Form.useForm<FilterForm>();
+  const searchValue = Form.useWatch("search", form)
+  const cityValue = Form.useWatch("city", form)
+  const companyValue = Form.useWatch("company", form)
+
+  useEffect(() => {
+    setUsers(data)
+  }, [data])
+
+  useEffect(() => {
+    const filtered = filterUsers({ users: data, cityValue, companyValue, searchValue })
+    setUsers(filtered)
+  }, [searchValue, cityValue, companyValue])
+
   return (
-    <main className="w-full sm:max-w-sm md:max-w-md lg:max-w-lg mx-auto">
-      <section className="py-8 px-4 grid grid-cols-1 gap-4">
+    <main className="w-full py-4 sm:py-8 sm:max-w-sm md:max-w-md lg:max-w-lg mx-auto relative">
+      <Form form={form} className="px-4 grid grid-cols-1 sm:grid-cols-3 gap-2" layout="vertical">
+        <Form.Item name="search" label="Search" className="mb-0">
+          <Input.Search allowClear placeholder="Type keywords" />
+        </Form.Item>
+        <Form.Item name="city" label="City" className="mb-0">
+          <Select
+            allowClear
+            options={cityOptions}
+            placeholder="Select city"
+          />
+        </Form.Item>
+        <Form.Item name="company" label="Company" className="mb-0">
+          <Select
+            allowClear
+            options={companyOptions}
+            placeholder="Select company"
+          />
+        </Form.Item>
+      </Form>
+
+      <Divider />
+
+      <section className="mt-4 px-4 grid grid-cols-1 gap-4">
         {isLoading ? (
           Array.from({ length: 10 }, (_, i) => i).map((_) => {
             return (
@@ -39,9 +85,10 @@ export default function Home() {
 
             );
           })
-        ) : (data ?? []).map(user => {
+        ) : (users ?? []).map(user => {
           return (
             <UserCard
+              key={user.id}
               title={user.name}
               description={`${user.company.name} | ${user.website}`}
               email={user.email}
@@ -51,6 +98,6 @@ export default function Home() {
           )
         })}
       </section>
-    </main >
-  );
+    </main>
+  )
 }
