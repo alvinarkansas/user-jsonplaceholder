@@ -9,8 +9,9 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
-import { ConfigProvider } from "antd";
+import { ConfigProvider, theme } from "antd";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { OfflineBanner } from "./components/OfflineBanner";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -54,18 +55,32 @@ const queryClient = new QueryClient({
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ConfigProvider theme={{
-        components: {
-          Skeleton: {
-            gradientFromColor: "#1A1D23",
-            gradientToColor: "#23272F",
-            blockRadius: 16,
-            borderRadiusSM: 8,
-            controlHeightSM: 20
-          }
-        }
-      }}>
+      <ConfigProvider
+        theme={{
+          token: {
+            colorBgBase: "#1A1D23",
+            colorBgContainer: "#23272F",
+            colorBgContainerDisabled: "#1A1D23",
+            colorBorder: "#1A1D23",
+            colorText: "#FFFFFF",
+            colorPrimary: "#03C39A"
+          },
+          components: {
+            Skeleton: {
+              gradientFromColor: "#1A1D23",
+              gradientToColor: "#23272F",
+              blockRadius: 16,
+              borderRadiusSM: 8,
+              controlHeightSM: 20
+            },
+            Divider: {
+              colorSplit: "#03C39A"
+            }
+          },
+          algorithm: theme.darkAlgorithm,
+        }}>
         <Outlet />
+        <OfflineBanner />
       </ConfigProvider>
     </QueryClientProvider>
   )
