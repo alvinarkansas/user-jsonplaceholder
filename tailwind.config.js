@@ -6,7 +6,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        ntrl: "#121418",
+        'ntrl-100': "#23272F",
+        'ntrl-200': "#1A1D23",
+        'ntrl-300': "#121418",
         primary: "#03C39A"
       }
     },

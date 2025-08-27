@@ -10,6 +10,7 @@ import {
 import type { Route } from "./+types/root";
 import "./app.css";
 import { ConfigProvider } from "antd";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -42,11 +43,31 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 30, // 30 minutes
+    },
+  },
+})
+
 export default function App() {
   return (
-    <ConfigProvider>
-      <Outlet />
-    </ConfigProvider>
+    <QueryClientProvider client={queryClient}>
+      <ConfigProvider theme={{
+        components: {
+          Skeleton: {
+            gradientFromColor: "#1A1D23",
+            gradientToColor: "#23272F",
+            blockRadius: 16,
+            borderRadiusSM: 8,
+            controlHeightSM: 20
+          }
+        }
+      }}>
+        <Outlet />
+      </ConfigProvider>
+    </QueryClientProvider>
   )
 }
 
