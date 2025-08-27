@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Divider, Form, Input, Select, Skeleton } from "antd";
+import { Button, Divider, Empty, Form, Input, Select, Skeleton } from "antd";
 import { useEffect, useState } from "react";
 import { UserCard } from "~/components/UserCard";
 import type { FilterForm, User } from "~/types";
@@ -45,8 +45,8 @@ export default function Home() {
   }, [searchValue, cityValue, companyValue])
 
   return (
-    <main className="w-full py-4 sm:py-8 sm:max-w-sm md:max-w-md lg:max-w-lg mx-auto relative">
-      <Form form={form} className="px-4 grid grid-cols-1 sm:grid-cols-3 gap-2" layout="vertical">
+    <main className="w-full sm:max-w-sm md:max-w-xl xl:max-w-2xl mx-auto relative">
+      <Form form={form} className="px-4 py-4 sm:py-4 grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 sticky top-0 z-10 bg-gray-950 border-b border-b-primary" layout="vertical">
         <Form.Item name="search" label="Search" className="mb-0">
           <Input.Search allowClear placeholder="Type keywords" />
         </Form.Item>
@@ -64,11 +64,19 @@ export default function Home() {
             placeholder="Select company"
           />
         </Form.Item>
+        <div className="flex justify-end items-end">
+          <Button
+            htmlType="button"
+            onClick={() => {
+              form.resetFields()
+            }}
+          >
+            Clear Filter
+          </Button>
+        </div>
       </Form>
 
-      <Divider />
-
-      <section className="mt-4 px-4 grid grid-cols-1 gap-4">
+      <section className="mt-4 px-4 pb-4 grid grid-cols-1 gap-4">
         {isLoading ? (
           Array.from({ length: 10 }, (_, i) => i).map((_) => {
             return (
@@ -85,18 +93,20 @@ export default function Home() {
 
             );
           })
-        ) : (users ?? []).map(user => {
-          return (
-            <UserCard
-              key={user.id}
-              title={user.name}
-              description={`${user.company.name} | ${user.website}`}
-              email={user.email}
-              phone={user.phone}
-              location={user.address.city}
-            />
-          )
-        })}
+        ) : (users && users.length < 1) ?
+          <Empty description="No entries found" />
+          : (users ?? []).map(user => {
+            return (
+              <UserCard
+                key={user.id}
+                title={user.name}
+                description={`${user.company.name} | ${user.website}`}
+                email={user.email}
+                phone={user.phone}
+                location={user.address.city}
+              />
+            )
+          })}
       </section>
     </main>
   )
