@@ -8,6 +8,10 @@ export function meta() {
   return [
     { title: "User - JSONPlaceholder" },
     { name: "description", content: "Let's search and filter some users" },
+    { name: "og:title", content: "User - JSONPlaceholder" },
+    { name: "og:description", content: "Let's search and filter some users" },
+    { name: "og:url", content: "https://user-jsonplaceholder.vercel.app/" },
+    { name: "og:img", content: "https://user-jsonplaceholder.vercel.app/og-img.png" },
   ];
 }
 

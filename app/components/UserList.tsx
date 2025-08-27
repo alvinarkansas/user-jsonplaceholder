@@ -16,7 +16,6 @@ export const UserList = ({ data, isLoading, error }: Props) => {
       <section className="mt-4 px-4 pb-4 grid grid-cols-1 gap-4">
         {Array.from({ length: 10 }, (_, i) => i).map((_) => {
           return (
-
             <div key={_} className="relative rounded-xl border border-primary/40 flex flex-col">
               <div className="flex flex-col gap-1.5 items-start rounded-t-xl border-b border-primary/40 bg-ntrl-300 p-3 grow">
                 <Skeleton.Button active size="small" style={{ width: 160 }} />

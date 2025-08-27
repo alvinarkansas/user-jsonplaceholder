@@ -28,7 +28,7 @@ export const UserFilter = ({ data, onFilter }: Props) => {
   }, [searchValue, cityValue, companyValue])
 
   return (
-    <Form form={form} className="px-4 py-4 sm:py-4 grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 sticky top-0 z-10 bg-gray-950 border-b border-b-primary" layout="vertical">
+    <Form form={form} className="px-4 py-4 sm:py-4 grid grid-cols-1 md:grid-cols-[1fr_1fr_1fr_auto] gap-2 md:sticky md:top-0 z-10 bg-gray-950 border-b border-b-primary" layout="vertical">
       <Form.Item name="search" label="Search" className="mb-0">
         <Input.Search allowClear placeholder="Type keywords" disabled={!data} />
       </Form.Item>
